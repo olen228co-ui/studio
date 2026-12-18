@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIMOFEY // 3D WEB STUDIO — быстрые 3D-сайты для малого бизнеса</title>
+<meta name="description" content="Быстрые 3D-сайты и лендинги для автосервисов, кафе, мастеров и локальных брендов. Без предоплаты за старт.">
+<style>
+:root{--bg:#050607;--lime:#c8ff00;--cy:#00e5ff;--tx:#f2f4f0;--mu:#b9bfb4;--gl:rgba(8,10,12,.72);--bd:rgba(255,255,255,.16)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+a,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+.sigs{position:fixed;inset:0;z-index:-1;pointer-events:none;perspective:900px;overflow:hidden}
+.sig{position:absolute;width:230px;padding:11px 14px;border:1px solid var(--bd);border-radius:14px;background:rgba(255,255,255,.07);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;color:var(--mu);animation:fl 7s ease-in-out infinite}
+.sig small{display:block;font-size:10px;letter-spacing:.14em;color:var(--cy);margin-bottom:3px}
+.sig b{display:block;color:var(--tx);font-size:14px}
+@keyframes fl{0%,100%{transform:translate3d(0,0,var(--z)) rotateY(var(--r)) rotateX(5deg)}50%{transform:translate3d(0,-20px,var(--z)) rotateY(calc(var(--r)*-1)) rotateX(-5deg)}}
+#pre{position:fixed;inset:0;z-index:100;display:grid;place-content:center;gap:18px;justify-items:center;background:#02040a;transition:opacity .4s;animation:gone .1s 1.6s forwards}
+#pre.off{opacity:0;pointer-events:none}
+#pre b{font-size:clamp(1.4rem,6vw,2.4rem);letter-spacing:.08em}
+#pre i{display:block;width:min(240px,60vw);height:4px;background:#1b2128;border-radius:4px;overflow:hidden}
+#pre i::after{content:"";display:block;height:100%;background:var(--lime);box-shadow:0 0 14px var(--lime);animation:ld .8s linear forwards}
+@keyframes ld{from{width:0}to{width:100%}}
+@keyframes gone{to{opacity:0;visibility:hidden}}
+.hd{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px 5vw;background:rgba(5,6,7,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.logo{font-weight:900;letter-spacing:.06em;text-decoration:none}
+.logo i{color:var(--lime);font-style:normal;margin:0 .3em}
+.hd nav{display:flex;gap:22px}
+.hd nav a{color:var(--mu);text-decoration:none}
+.hd nav a:hover{color:var(--lime)}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--lime);color:#050607;font-weight:800;text-decoration:none;border:2px solid var(--lime);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(200,255,0,.35)}
+.btn.gh{background:rgba(5,6,7,.6);color:var(--tx);border-color:var(--bd)}
+main{padding:0 5vw}
+section{padding:clamp(56px,10vw,120px) 0}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px}
+.eb{color:var(--lime);font-weight:700;letter-spacing:.12em;font-size:.85rem}
+h1{font-size:clamp(3.1rem,13vw,10.5rem);line-height:.9;font-weight:900;letter-spacing:-.045em;text-shadow:0 4px 40px #000}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{max-width:34rem;color:var(--tx);font-size:1.15rem;text-shadow:0 2px 14px #000}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+h2{font-size:clamp(2rem,6vw,4rem);line-height:1;letter-spacing:-.03em;margin-bottom:12px;text-shadow:0 2px 20px #000}
+.sub{color:var(--mu);max-width:36rem;margin-bottom:32px}
+.rv{opacity:0;filter:blur(10px);transform:perspective(1200px) translateZ(-120px) translateY(60px) rotateX(18deg) scale(.9);transition:opacity .9s,filter .9s,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;filter:none;transform:none}
+.tilt{transform:perspective(1100px) rotateX(6deg)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.cd{position:relative;overflow:hidden;padding:24px;border:1px solid var(--bd);border-radius:18px;background:var(--gl);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cd::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--x,50%) var(--y,0),rgba(200,255,0,.2),transparent 60%);pointer-events:none}
+.cd:hover::before{opacity:1}
+.cd h3{font-size:1.2rem;margin:8px 0 6px}
+.cd p,.cd li{color:var(--mu)}
+.ic{font-size:2rem}
+#car{perspective:1400px;height:380px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;display:flex;justify-content:center;align-items:center}
+#ring{position:relative;width:min(280px,72vw);height:320px;transform-style:preserve-3d}
+#ring .cd{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;background:rgba(8,10,12,.9)}
+.tag{align-self:flex-start;padding:2px 10px;border-radius:999px;border:1px solid var(--cy);color:var(--cy);font-size:.75rem;font-weight:700}
+.tag.live{border-color:var(--lime);color:var(--lime)}
+#ring .btn{margin-top:auto;text-align:center;padding:10px 16px}
+.ctl{display:flex;gap:12px;justify-content:center;margin-top:14px}
+.pr{font-size:2.2rem;font-weight:900;color:var(--lime);margin:6px 0}
+.cd ul{padding-left:1.1rem}
+.cd.ft{border-color:var(--lime)}
+.kt{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.kt a.ln{display:block;padding:14px 0;border-bottom:1px solid var(--bd);text-decoration:none}
+.kt a.ln:hover b{color:var(--lime)}
+.kt a.ln span{display:block;color:var(--mu);font-size:.85rem}
+.mod{display:flex;justify-content:space-between;width:100%;margin-bottom:8px;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.04);cursor:pointer;text-align:left}
+.mod[aria-pressed=true]{border-color:var(--lime);background:rgba(200,255,0,.14)}
+.sum{font-size:1.3rem;margin:14px 0}
+.sum b{color:var(--lime)}
+footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:28px 5vw 110px;border-top:1px solid var(--bd);color:var(--mu);background:rgba(5,6,7,.8)}
+footer button{background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--tx)}
+#ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:640px;margin:auto;padding:14px 16px;border:1px solid var(--bd);border-radius:16px;background:rgba(8,10,12,.95);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#ck p{flex:1 1 260px;font-size:.9rem;color:var(--mu)}
+#ck .btn{padding:8px 16px}
+.md{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.75)}
+.md[hidden],#ck[hidden]{display:none}
+.bx{position:relative;max-width:640px;max-height:88vh;overflow:auto;padding:26px 22px;border:1px solid var(--bd);border-radius:18px;background:#0a0d10}
+.bx h2{font-size:1.5rem;margin:0 36px 14px 0}
+.bx ol{padding-left:1.2rem;color:var(--mu)}
+.bx li{margin-bottom:10px}
+.bx li b{color:var(--tx)}
+#x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:none;cursor:pointer}
+@media(max-width:800px){.hd nav{order:3;width:100%;overflow-x:auto;gap:18px}.sig:nth-child(n+3){display:none}.sig{width:170px;font-size:11px;opacity:.45}.tilt{transform:perspective(1100px) rotateX(3deg)}#car{height:360px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;filter:none;transform:none}}
+</style>
+</head>
+<body>
+<div id="pre" aria-hidden="true"><b>TIMOFEY // 3D</b><i></i></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="sigs" aria-hidden="true">
+<div class="sig" style="top:16%;right:3%;--r:-16deg;--z:60px"><small>СИГНАЛ С ОРБИТЫ</small><b>🛰️ СИГНАЛ ПРИНЯТ</b>Новая заявка с сайта СТО</div>
+<div class="sig" style="top:62%;left:2%;--r:14deg;--z:20px;animation-delay:-2s"><small>СИГНАЛ С ОРБИТЫ</small><b>🚀 ЗАПУСК ЗА 24 ЧАСА</b>Полная готовность к старту</div>
+<div class="sig" style="top:38%;left:1%;--r:12deg;--z:-40px;animation-delay:-4s"><small>СИГНАЛ С ОРБИТЫ</small><b>🛡️ НУЛЕВАЯ ГРАВИТАЦИЯ РИСКА</b>0 ₽ предоплаты</div>
+<div class="sig" style="bottom:8%;right:4%;--r:-12deg;--z:40px;animation-delay:-1s"><small>СИГНАЛ С ОРБИТЫ</small><b>📡 ПРЯМОЙ КАНАЛ СВЯЗИ</b>Telegram и MAX в 1 клик</div>
+<div class="sig" style="top:8%;left:30%;--r:10deg;--z:-80px;animation-delay:-3s"><small>СИГНАЛ С ОРБИТЫ</small><b>🌌 СКОРОСТЬ СВЕТА</b>Загрузка сайта за 0.4 сек</div>
+</div>
+
+<header class="hd">
+<a class="logo" href="#top" aria-label="TIMOFEY 3D WEB — наверх">TIMOFEY<i>—</i>3D WEB</a>
+<nav aria-label="Основная навигация"><a href="#vitrina">Витрина</a><a href="#proekty">Проекты</a><a href="#tarify">Тарифы</a><a href="#kontakt">Контакт</a></nav>
+<a class="btn" href="#kontakt">Заказать сайт</a>
+</header>
+
+<main id="top">
+<section class="hero">
+<p class="eb rv">TIMOFEY // 3D WEB STUDIO</p>
+<h1 class="rv">VIRTUAL<br><em>STUDIO</em></h1>
+<p class="lead rv">Делаю быстрые 3D-сайты и лендинги для малого бизнеса: автосервисов, кафе, мастеров и локальных брендов. Без предоплаты за старт — платите, когда макет вам понравился.</p>
+<div class="row rv"><a class="btn" href="#kontakt">Заказать сайт</a><a class="btn gh" href="#proekty">Смотреть проекты</a></div>
+</section>
+
+<section id="vitrina">
+<h2 class="rv">Витрина</h2>
+<p class="sub rv">Всё, что нужно локальному бизнесу, чтобы клиенты находили и выбирали вас.</p>
+<div class="tilt"><div class="g" id="gr">
+<article class="cd rv"><div class="ic" aria-hidden="true">🚗</div><h3>СТО и прайс-листы</h3><p>Понятные услуги, цены и запись в один клик.</p></article>
+<article class="cd rv"><div class="ic" aria-hidden="true">🪐</div><h3>3D-интерактив</h3><p>Космос, вращение и глубина — сайт, который запоминают.</p></article>
+<article class="cd rv"><div class="ic" aria-hidden="true">🍽️</div><h3>Онлайн-меню без комиссий</h3><p>Заказы напрямую, без агрегаторов.</p></article>
+<article class="cd rv"><div class="ic" aria-hidden="true">📱</div><h3>100% под смартфоны</h3><p>Быстро и удобно на экране любого размера.</p></article>
+<article class="cd rv"><div class="ic" aria-hidden="true">🤝</div><h3>Оплата после макета</h3><p>Сначала смотрите результат, потом платите.</p></article>
+<article class="cd rv"><div class="ic" aria-hidden="true">🌐</div><h3>Бесплатный хостинг</h3><p>Размещаю сайт без абонентской платы за хостинг.</p></article>
+</div></div>
+</section>
+
+<section id="proekty">
+<h2 class="rv">Проекты</h2>
+<p class="sub rv">Крутите карусель мышкой, пальцем или кнопками.</p>
+<div class="rv"><div id="car" aria-label="3D-карусель проектов"><div id="ring">
+<article class="cd"><span class="tag live">LIVE</span><h3>Кейс #01: Честный Сервис Киселёвск</h3><p>Ремонт Apple, слайдер До/После, Trade-in.</p><a class="btn" href="https://olen228co-ui.github.io/klodsdelal/" target="_blank" rel="noopener noreferrer">Открыть сайт →</a></article>
+<article class="cd"><span class="tag">КОНЦЕПТ</span><h3>Кейс #02: СТО / Шиномонтаж</h3><p>Бесплатный прототип первого экрана за 1 день.</p><a class="btn gh" href="#kontakt">Хочу такой</a></article>
+<article class="cd"><span class="tag">КОНЦЕПТ</span><h3>Кейс #03: Кофейня / Шаурмичная</h3><p>Витрина с онлайн-меню и кнопками заказа.</p><a class="btn gh" href="#kontakt">Хочу такой</a></article>
+<article class="cd"><span class="tag">НА ЗАКАЗ</span><h3>Кейс #04: 3D-портфолио</h3><p>Личный 3D-сайт для мастера или студии.</p><a class="btn gh" href="#kontakt">Хочу такой</a></article>
+</div></div>
+<div class="ctl"><button class="btn gh" id="pv">← Влево</button><button class="btn gh" id="nx">Вправо →</button></div></div>
+</section>
+
+<section id="tarify">
+<h2 class="rv">Тарифы</h2>
+<p class="sub rv">Цены — ориентир «от». Точную сумму фиксируем после обсуждения.</p>
+<div class="g">
+<article class="cd rv"><h3>Старт • Визитка</h3><div class="pr">от 1 500 ₽</div><p>1–2 дня</p><ul><li>Услуги и прайс</li><li>Кнопки связи</li></ul></article>
+<article class="cd ft rv"><h3>Про • 3D Лендинг</h3><div class="pr">от 3 000 ₽</div><p>2–3 дня</p><ul><li>3D-космос с Сатурном</li><li>Калькулятор или До/После</li><li>Привязка к 2ГИС и Яндекс Картам</li></ul></article>
+<article class="cd rv"><h3>Бесплатный тест</h3><div class="pr">0 ₽</div><p>Прототип первого экрана за 24 часа без обязательств.</p></article>
+</div>
+</section>
+
+<section id="kontakt">
+<h2 class="rv">Контакт</h2>
+<p class="sub rv">Никаких форм: пишите или звоните сами, как удобно.</p>
+<div class="kt">
+<div class="cd rv"><a class="ln" href="https://t.me/larpbiznes333" target="_blank" rel="noopener noreferrer"><b>Telegram</b><span>@larpbiznes333</span></a><a class="ln" href="https://max.ru/u/f9LHodD0cOK79133106929" target="_blank" rel="noopener noreferrer"><b>Мессенджер MAX</b><span>+7 (913) 310-69-29</span></a><a class="ln" href="tel:+79133106929"><b>Телефон</b><span>+7 (913) 310-69-29</span></a></div>
+<div class="cd rv"><h3>Калькулятор цены</h3><p style="margin-bottom:12px">База: 1 500 ₽. Добавьте модули:</p>
+<button class="mod" aria-pressed="false" data-p="600" data-n="3D-космос">3D-космос <b>+600 ₽</b></button>
+<button class="mod" aria-pressed="false" data-p="400" data-n="Калькулятор">Калькулятор <b>+400 ₽</b></button>
+<button class="mod" aria-pressed="false" data-p="300" data-n="Слайдер До/После">Слайдер До/После <b>+300 ₽</b></button>
+<button class="mod" aria-pressed="false" data-p="300" data-n="Настройка 2ГИС">Настройка 2ГИС <b>+300 ₽</b></button>
+<p class="sum">Итого: <b id="tot">1 500 ₽</b></p>
+<a class="btn" id="tg" href="https://t.me/larpbiznes333" target="_blank" rel="noopener noreferrer">Отправить в Telegram →</a></div>
+</div>
+</section>
+</main>
+
+<footer><span>© 2026 TIMOFEY // 3D WEB STUDIO</span><button id="lg">Правовая информация</button></footer>
+
+<div id="ck" role="region" aria-label="Уведомление о cookie" hidden><p>Сайт использует только технический localStorage — без трекеров и сторонних SDK.</p><button class="btn" id="ac">Принять</button><button class="btn gh" id="pl">Политика и защита</button></div>
+
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mt" hidden><div class="bx"><button id="x" aria-label="Закрыть окно">✕</button>
+<h2 id="mt">Правовая информация и защита пользователя</h2>
+<ol>
+<li><b>Данные.</b> На сайте нет форм: имя, телефон и email не собираются (152-ФЗ). Связь — только добровольный переход в Telegram, MAX или звонок.</li>
+<li><b>Cookie.</b> Используется только технический localStorage, чтобы запомнить ваш выбор. Без сторонних SDK, аналитики и трекеров.</li>
+<li><b>Оферта.</b> Сайт не является публичной офертой (ст. 437 ГК РФ). Цены — ориентир, условия фиксируются в переписке.</li>
+<li><b>Оплата.</b> Только после просмотра и одобрения макета. Предоплата за старт — 0 ₽.</li>
+<li><b>Честность.</b> Никаких фейковых отзывов, скрытых платежей и тёмных паттернов.</li>
+<li><b>Исполнитель.</b> Telegram @larpbiznes333, MAX и телефон +7 (913) 310-69-29.</li>
+<li><b>Лицензии.</b> Только системные шрифты и собственный код, без внешних библиотек.</li>
+<li><b>Доступность.</b> Контраст текста от 4.5:1, управление с клавиатуры, облегчённая анимация на смартфонах.</li>
+</ol></div></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),PI=Math.PI,rnd=Math.random;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Preloader */
+setTimeout(()=>{const p=$('#pre');p.classList.add('off');setTimeout(()=>p.remove(),500)},800);
+
+/* Космос + Сатурн */
+const cv=$('#sky'),c=cv.getContext('2d');
+let W,H,dpr,R,cx,cy,mob,st=[],pl=[],rg=[];
+const PAL=['#b8955a','#d9b873','#e8d3a2','#fff4d6','#e8d3a2','#d9b873','#c99a3b','#e8d3a2','#d9b873','#c9e86a','#d9b873','#b8955a'];
+const NB=[{x:.2,y:.25,r:.55,c:'200,255,0',p:0},{x:.85,y:.7,r:.6,c:'0,229,255',p:2},{x:.55,y:.05,r:.45,c:'0,229,255',p:4}];
+function rz(s,i){s.x=(rnd()*2-1)*1000;s.y=(rnd()*2-1)*1000;s.z=i?rnd()*999+1:1000;s.pz=s.z}
+function build(){
+ st=[];for(let i=0;i<(mob?160:380);i++){const s={c:i%9==0?'200,255,0':i%7==0?'0,229,255':'255,255,255'};rz(s,1);st.push(s)}
+ pl=[];const n=mob?1200:3200;
+ for(let i=0;i<n;i++){const y=rnd()*2-1,lo=rnd()*PI*2,q=Math.sqrt(1-y*y);
+  let b=Math.floor((y+1)*5.5);if(rnd()<.16)b+=rnd()<.5?-1:1;
+  pl.push({x:q*Math.cos(lo),y,z:q*Math.sin(lo),c:PAL[Math.max(0,Math.min(11,b))]})}
+ pl.sort((a,b)=>a.c<b.c?-1:a.c>b.c?1:0);
+ rg=[];const tot=mob?2600:7000;
+ [[.1,1.24,1.5,'#9a8b66'],[.36,1.52,1.78,'#ecd6a0'],[.5,1.88,2.3,'#cdb888'],[.04,1.9,2.25,'#c8ff00']].forEach(([f,a,b,col])=>{
+  for(let i=0,m=Math.floor(f*tot);i<m;i++){const r=a+rnd()*(b-a);rg.push({r,t:rnd()*PI*2,w:.5/Math.pow(r,1.5),c:col,a:.4+rnd()*.5,s:.6+rnd()*.9})}})
+}
+function rsz(){
+ const m=innerWidth<720;dpr=Math.min(devicePixelRatio||1,m?1.5:2);W=innerWidth;H=innerHeight;
+ cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0);
+ R=m?W*.2:Math.min(H*.3,W*.17);cx=m?W/2:W*.68;cy=m?H*.34:H*.5;
+ if(m!==mob||!st.length){mob=m;build()}
+}
+addEventListener('resize',rsz);rsz();
+let mx=0,my=0,tx=0,ty=0,sp=0,rt=0,t0=0,sy=scrollY;
+addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5},{passive:true});
+const D=5.2;let X,Y,Z,K;
+function draw(t){
+ const dt=Math.min(t-t0,50)||16;t0=t;const k=RM?.2:1;
+ sp+=dt*.00015*k;rt+=dt*.001*k;
+ tx+=(mx*.3-tx)*.04;ty+=(my*.25+scrollY/(H*8)-ty)*.04;
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#02040a');g.addColorStop(1,'#070b14');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.globalCompositeOperation='lighter';
+ for(const n of NB){const a=.09+.05*Math.sin(t*.0006+n.p),gx=n.x*W+Math.sin(t*.0001+n.p)*40,gy=n.y*H,gr=c.createRadialGradient(gx,gy,0,gx,gy,n.r*Math.max(W,H));
+  gr.addColorStop(0,`rgba(${n.c},${a})`);gr.addColorStop(1,`rgba(${n.c},0)`);c.fillStyle=gr;c.fillRect(0,0,W,H)}
+ c.globalCompositeOperation='source-over';
+ /* warp */
+ const v=((RM?.6:4)+Math.min(Math.abs(scrollY-sy)*.15,18))*dt/16,a=W/4;sy=scrollY;
+ for(const s of st){s.pz=s.z;s.z-=v;const x=W/2+s.x/s.z*a,y=H/2+s.y/s.z*a;
+  if(s.z<2||x<-50||x>W+50||y<-50||y>H+50){rz(s);continue}
+  const q=1-s.z/1000;c.strokeStyle=`rgba(${s.c},${.15+q*.85})`;c.lineWidth=.4+q*1.6;
+  c.beginPath();c.moveTo(W/2+s.x/s.pz*a,H/2+s.y/s.pz*a);c.lineTo(x,y);c.stroke()}
+ /* Сатурн: матрицы наклона */
+ const tl=.4538+ty,ct=Math.cos(tl),sT=Math.sin(tl),rl=-.32+tx*.5,cr=Math.cos(rl),sr=Math.sin(rl),ca=Math.cos(sp),sa=Math.sin(sp),F=R*D;
+ const P=(x,y,z)=>{const y2=y*ct-z*sT;Z=y*sT+z*ct;K=F/(D+Z);X=cx+(x*cr-y2*sr)*K;Y=cy+(x*sr+y2*cr)*K};
+ let h=c.createRadialGradient(cx,cy,R*.5,cx,cy,R*3.2);h.addColorStop(0,'rgba(200,255,0,.10)');h.addColorStop(.5,'rgba(255,200,90,.04)');h.addColorStop(1,'rgba(0,0,0,0)');
+ c.globalCompositeOperation='lighter';c.fillStyle=h;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';
+ const rs=Math.max(1.1,R*.0085);let last='',front=[];
+ /* задняя дуга колец */
+ for(const p of rg){const th=p.t+p.w*rt;P(p.r*Math.cos(th),0,p.r*Math.sin(th));
+  if(Z>0){if(p.c!==last){c.fillStyle=last=p.c}c.globalAlpha=p.a*.8;c.fillRect(X,Y,rs*p.s,rs*p.s)}else front.push(p,X,Y)}
+ c.globalAlpha=1;
+ /* диск планеты */
+ h=c.createRadialGradient(cx-R*.35,cy-R*.35,R*.1,cx,cy,R);h.addColorStop(0,'#6b5630');h.addColorStop(1,'#140f07');
+ c.fillStyle=h;c.beginPath();c.arc(cx,cy,R,0,PI*2);c.fill();
+ /* частицы планеты, видимое полушарие */
+ const ps=Math.max(2,R*.026);last='';
+ for(const p of pl){const x=p.x*ca+p.z*sa,z=-p.x*sa+p.z*ca;P(x,p.y,z);if(Z>0)continue;
+  const y2=p.y*ct-z*sT,nx=x*cr-y2*sr,ny=x*sr+y2*cr,l=Math.max(0,-.55*nx-.5*ny-.65*Z);
+  if(p.c!==last){c.fillStyle=last=p.c}c.globalAlpha=.22+.7*l;c.fillRect(X-ps/2,Y-ps/2,ps,ps)}
+ c.globalAlpha=1;
+ /* свечение по краю */
+ h=c.createRadialGradient(cx,cy,R*.8,cx,cy,R*1.3);h.addColorStop(0,'rgba(255,225,150,0)');h.addColorStop(.38,'rgba(255,225,150,.24)');h.addColorStop(1,'rgba(200,255,0,0)');
+ c.globalCompositeOperation='lighter';c.fillStyle=h;c.beginPath();c.arc(cx,cy,R*1.3,0,PI*2);c.fill();c.globalCompositeOperation='source-over';
+ /* передняя дуга колец — поверх планеты */
+ last='';for(let i=0;i<front.length;i+=3){const p=front[i];if(p.c!==last){c.fillStyle=last=p.c}c.globalAlpha=p.a;c.fillRect(front[i+1],front[i+2],rs*p.s,rs*p.s)}
+ c.globalAlpha=1;
+ requestAnimationFrame(draw)
+}
+requestAnimationFrame(draw);
+
+/* Появление при прокрутке */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1}):null;
+document.querySelectorAll('.rv').forEach(e=>{e.style.setProperty('--d',Math.min([...e.parentNode.children].indexOf(e),6)*.09+'s');io?io.observe(e):e.classList.add('in')});
+$('#gr').addEventListener('pointermove',e=>{const d=e.target.closest('.cd');if(!d)return;const b=d.getBoundingClientRect();d.style.setProperty('--x',e.clientX-b.left+'px');d.style.setProperty('--y',e.clientY-b.top+'px')});
+
+/* 3D-карусель */
+const car=$('#car'),ring=$('#ring'),cs=[...ring.children];let ang=0,tg=0,sx=0,sa=0,dr=0,Rr=200,raf=0;
+function lay(){Rr=Math.max(ring.offsetWidth*.78,170);cs.forEach((e,i)=>e.style.transform=`rotateY(${i*90}deg) translateZ(${Rr}px)`);rend()}
+function rend(){ring.style.transform=`translateZ(${-Rr}px) rotateY(${-ang}deg)`;cs.forEach((e,i)=>{const q=Math.cos((i*90-ang)*PI/180);e.style.opacity=.25+.75*(q+1)/2;e.style.pointerEvents=q>.7?'auto':'none'})}
+function go(){ang+=(tg-ang)*.12;rend();raf=Math.abs(tg-ang)>.1?requestAnimationFrame(go):0}
+function mv(d){tg=d;if(!raf)raf=requestAnimationFrame(go)}
+$('#pv').onclick=()=>mv(Math.round(tg/90)*90-90);$('#nx').onclick=()=>mv(Math.round(tg/90)*90+90);
+car.addEventListener('pointerdown',e=>{dr=1;sx=e.clientX;sa=tg});
+addEventListener('pointermove',e=>{if(dr)mv(sa-(e.clientX-sx)*.4)});
+addEventListener('pointerup',()=>{if(dr){dr=0;mv(Math.round(tg/90)*90)}});
+addEventListener('resize',lay);lay();
+
+/* Калькулятор */
+const ms=[...document.querySelectorAll('.mod')];
+function calc(){let s=1500,n=[];ms.forEach(m=>{if(m.getAttribute('aria-pressed')==='true'){s+=+m.dataset.p;n.push(m.dataset.n)}});
+ const f=s.toLocaleString('ru-RU')+' ₽';$('#tot').textContent=f;
+ $('#tg').href='https://t.me/larpbiznes333?text='+encodeURIComponent('Здравствуйте! Хочу сайт. База 1 500 ₽ + модули: '+(n.join(', ')||'без дополнительных')+'. Итого: '+f)}
+ms.forEach(m=>m.onclick=()=>{m.setAttribute('aria-pressed',m.getAttribute('aria-pressed')!=='true');calc()});calc();
+
+/* Cookie и модальное окно */
+const ck=$('#ck'),md=$('#md');let ok=0;
+try{ok=localStorage.getItem('ck')}catch(e){}
+if(!ok)ck.hidden=false;
+$('#ac').onclick=()=>{try{localStorage.setItem('ck','1')}catch(e){}ck.hidden=true};
+let ret=null;
+function op(){ret=document.activeElement;md.hidden=false;$('#x').focus()}
+function cl(){md.hidden=true;if(ret)ret.focus()}
+$('#pl').onclick=op;$('#lg').onclick=op;$('#x').onclick=cl;
+md.onclick=e=>{if(e.target===md)cl()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!md.hidden)cl()});
+})();
+</script>
+</body>
+</html>
